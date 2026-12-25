@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Una sorpresa para Nico</title>
+  <meta name="description" content="Una pequeña cabaña de invierno con una sorpresa dentro." />
+  <meta name="theme-color" content="#0e1828" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L26 22 H6Z' fill='%232f5a46'/%3E%3Crect x='14' y='22' width='4' height='6' fill='%235a3a2a'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%23f3b35b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-outside">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+
+  <!-- ============ AFUERA ============ -->
+  <main id="outside" class="outside">
+    <header class="hero">
+      <p class="eyebrow">Hoy, 25 de diciembre</p>
+      <h1>Hay una luz<br /><em>encendida</em> que espera por ti</h1>
+      <p class="hero-sub">Dentro de esta cabaña, a lado de este lago congelado, se encuentra algo preparado con mucho cariño</p>
+      <button id="surpriseBtn" class="btn-surprise" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3.5 7l8.5 6.5L20.5 7" /><path d="M12 11.2c-1.6-1.9-4.1-.6-3.2 1.2.6 1.1 3.2 2.6 3.2 2.6s2.6-1.5 3.2-2.6c.9-1.8-1.6-3.1-3.2-1.2z" class="heart" /></svg>
+        <span>Presionar para entrar (solo si eres Nico)</span>
+      </button>
+    </header>
+
+    <div class="landscape" id="landscape" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f6eed9" stop-opacity=".55" />
+            <stop offset="100%" stop-color="#f6eed9" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="windowLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffe2a0" />
+            <stop offset="100%" stop-color="#f2a548" />
+          </linearGradient>
+          <radialGradient id="spill" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffc56b" stop-opacity=".55" />
+            <stop offset="100%" stop-color="#ffc56b" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8eef6" />
+            <stop offset="100%" stop-color="#b8c7da" />
+          </linearGradient>
+          <linearGradient id="frozenLake" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b8d4e5" />
+            <stop offset="58%" stop-color="#e1edf4" />
+            <stop offset="100%" stop-color="#d8f4ff" />
+          </linearGradient>
+          <linearGradient id="pathSnow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d5e0eb" />
+            <stop offset="100%" stop-color="#aebfd1" />
+          </linearGradient>
+          <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8c9298" />
+            <stop offset="100%" stop-color="#454f5b" />
+          </linearGradient>
+          <pattern id="planks" width="320" height="22" patternUnits="userSpaceOnUse">
+            <rect width="320" height="22" fill="#4b2e22" />
+            <rect y="20" width="320" height="2" fill="#3a2219" />
+          </pattern>
+          <symbol id="pine" viewBox="0 0 100 160">
+            <path d="M50 0 L78 50 H64 L90 95 H72 L100 140 H0 L28 95 H10 L36 50 H22 Z" />
+            <rect x="44" y="140" width="12" height="20" />
+          </symbol>
+          <symbol id="pineSnow" viewBox="0 0 100 160">
+            <path d="M50 0 L78 50 H64 L90 95 H72 L100 140 H0 L28 95 H10 L36 50 H22 Z" fill="#203a31" />
+            <path d="M50 0 L64 25 Q56 30 50 24 Q44 30 36 25 Z M30 50 H70 L74 57 Q62 64 52 56 Q40 64 26 57 Z M18 95 H82 L86 102 Q70 110 54 101 Q36 111 14 102 Z" fill="#e6edf5" />
+            <rect x="44" y="140" width="12" height="20" fill="#2c1b14" />
+          </symbol>
+        </defs>
+
+        <circle cx="1290" cy="170" r="190" fill="url(#moonGlow)" />
+        <circle cx="1290" cy="170" r="58" fill="#f4ecd8" />
+        <circle cx="1270" cy="155" r="10" fill="#e3d8bd" opacity=".7" />
+        <circle cx="1310" cy="190" r="6" fill="#e3d8bd" opacity=".6" />
+
+        <!-- COLINAS Y BOSQUE DEL FONDO -->
+        <g id="distant-landscape">
+          <path d="M0 590 Q210 485 430 560 T850 535 T1260 520 T1600 565 V900 H0Z" fill="#18283f" />
+          <path d="M0 665 Q260 585 560 640 T1110 625 T1600 620 V900 H0Z" fill="#223754" />
+          <g fill="#102438">
+            <use href="#pine" x="20" y="455" width="95" height="152" />
+            <use href="#pine" x="105" y="490" width="75" height="120" />
+            <use href="#pine" x="210" y="465" width="92" height="147" />
+            <use href="#pine" x="330" y="510" width="70" height="112" />
+            <use href="#pine" x="1110" y="465" width="90" height="144" />
+            <use href="#pine" x="1210" y="435" width="105" height="168" />
+            <use href="#pine" x="1330" y="480" width="82" height="131" />
+            <use href="#pine" x="1440" y="445" width="100" height="160" />
+            <use href="#pine" x="1530" y="495" width="72" height="115" />
+          </g>
+        </g>
+
+        <!-- NIEVE DEL TERRENO Y CAMINO HACIA LA ENTRADA -->
+        <path d="M0 720 Q300 680 570 710 T1080 700 Q1320 680 1600 700 V900 H0Z"
+              fill="url(#snowGround)" />
+
+        <!-- LAGO CONGELADO: solo se ve una parte a la derecha -->
+        <g id="frozen-lake">
+          <path d="M1160 625 Q1280 585 1400 625 Q1515 650 1600 610 V900 H1110 Q1190 820 1160 625Z"
+                fill="url(#frozenLake)" />
+          <path d="M1190 680 Q1350 635 1500 680 T1600 665"
+                fill="none" stroke="#effaff" stroke-width="11" opacity=".85" />
+          <path d="M1260 755 Q1370 720 1470 755 M1390 835 Q1480 810 1570 830"
+                fill="none" stroke="#72b9dc" stroke-width="4" opacity=".5" />
+          <path d="M1215 705 l45 -12 24 8 -40 13Z M1460 720 l55 -10 25 8 -48 13Z"
+                fill="#f8fdff" opacity=".8" />
+        </g>
+
+        <path d="M760 900 Q770 825 770 770 Q790 748 810 770 Q810 835 850 900Z"
+              fill="url(#pathSnow)" opacity=".95" />
+        <path d="M786 900 Q790 830 790 775" fill="none" stroke="#f8fbff" stroke-width="5" opacity=".7" />
+        <ellipse cx="800" cy="760" rx="330" ry="48" fill="url(#spill)" class="spill" />
+
+        <!-- PINOS DETRÁS DE LA CABAÑA -->
+        <g id="middle-forest">
+          <use href="#pineSnow" x="345" y="600" width="135" height="160" />
+          <use href="#pineSnow" x="455" y="600" width="100" height="160" />
+          <use href="#pineSnow" x="1060" y="490" width="135" height="216" />
+          <use href="#pineSnow" x="1160" y="530" width="100" height="160" />
+        </g>
+
+        <!-- HUMO DE LA CHIMENEA -->
+        <g class="smoke" fill="#dce5ee" opacity=".72" transform="translate(80 75) scale(.9)">
+          <circle cx="958" cy="270" r="13" />
+          <circle cx="978" cy="245" r="17" />
+          <circle cx="965" cy="215" r="21" />
+          <circle cx="990" cy="184" r="16" />
+        </g>
+
+        <!-- CABAÑA GRANDE DE MADERA -->
+        <g class="cabin" id="cabin" transform="translate(80 75) scale(.9)">
+          <!-- sombra bajo la construcción -->
+          <ellipse cx="800" cy="754" rx="275" ry="30" fill="#65758a" opacity=".22" />
+
+          <!-- chimenea de piedra -->
+          <g id="stone-chimney">
+            <rect x="930" y="300" width="76" height="190" rx="5" fill="url(#stone)" />
+            <path d="M930 330 H1006 M930 370 H1006 M930 412 H1006 M930 452 H1006"
+                  stroke="#35414d" stroke-width="5" opacity=".8" />
+            <path d="M930 350 H968 M968 390 H1006 M930 432 H970 M970 472 H1006"
+                  stroke="#c0c6ca" stroke-width="3" opacity=".38" />
+            <rect x="920" y="292" width="96" height="17" rx="4" fill="#59636c" />
+            <path d="M926 292 Q968 278 1010 292" fill="none" stroke="#cbd3da" stroke-width="6" />
+          </g>
+
+          <!-- paredes principales -->
+          <rect x="565" y="455" width="470" height="292" rx="3" fill="url(#planks)" />
+          <rect x="565" y="455" width="470" height="292" fill="#5a3829" opacity=".16" />
+          <path d="M565 455 V747 M1035 455 V747" stroke="#352219" stroke-width="18" />
+          <path d="M580 480 H1020 M580 520 H1020 M580 560 H1020 M580 600 H1020 M580 640 H1020 M580 680 H1020 M580 720 H1020"
+                stroke="#704a35" stroke-width="3" opacity=".55" />
+
+          <!-- frontón de madera: cierra el espacio bajo el tejado -->
+          <path d="M565 466 L800 300 L1035 466Z" fill="#65402d" />
+          <path d="M590 456 L800 310 L1010 456" fill="none" stroke="#8a5b3c" stroke-width="7" opacity=".75" />
+          <path d="M620 455 L800 328 L980 455 M660 455 L800 356 L940 455 M700 455 L800 384 L900 455"
+                fill="none" stroke="#3e291f" stroke-width="4" opacity=".55" />
+
+          <!-- tejado oscuro con nieve acumulada solo en algunos tramos -->
+          <path d="M500 478 L800 265 L1100 478 L1072 500 L800 330 L528 500Z"
+                fill="#30231f" />
+          <path d="M500 478 L800 265 L840 293 L535 500 L518 496Z"
+                fill="#edf3f8" />
+          <path d="M800 265 L1100 478 L1082 493 L1048 472 L840 293Z"
+                fill="#cbd8e5" opacity=".62" />
+          <path d="M520 478 L800 285 L1080 478" fill="none" stroke="#f8fbff" stroke-width="7" opacity=".82" />
+          <path d="M548 466 Q610 416 674 376" fill="none" stroke="#f8fbff" stroke-width="9" stroke-linecap="round" opacity=".9" />
+          <path d="M940 365 Q1005 410 1065 462" fill="none" stroke="#edf3f8" stroke-width="8" stroke-linecap="round" opacity=".8" />
+
+          <!-- alero y vigas decorativas -->
+          <path d="M548 492 H1052" stroke="#3b261d" stroke-width="15" />
+          <path d="M575 500 V742 M1025 500 V742" stroke="#3a251c" stroke-width="15" />
+          <path d="M565 740 H1035" stroke="#3b261d" stroke-width="16" />
+
+          <!-- ventanas grandes y cálidas -->
+          <g class="win" id="large-window-left">
+            <rect x="605" y="535" width="126" height="112" rx="5" fill="#2b1b16" />
+            <rect x="614" y="544" width="108" height="94" rx="2" fill="url(#windowLight)" class="glow" />
+            <path d="M668 544 V638 M614 591 H722" stroke="#553323" stroke-width="8" />
+            <path d="M598 650 H738 L730 662 H606Z" fill="#e8eef5" />
+            <path d="M620 550 Q668 535 716 550" stroke="#fff1c8" stroke-width="5" opacity=".65" />
+          </g>
+          <g class="win" id="large-window-right">
+            <rect x="869" y="535" width="126" height="112" rx="5" fill="#2b1b16" />
+            <rect x="878" y="544" width="108" height="94" rx="2" fill="url(#windowLight)" class="glow glow-b" />
+            <path d="M932 544 V638 M878 591 H986" stroke="#553323" stroke-width="8" />
+            <path d="M862 650 H1002 L994 662 H870Z" fill="#e8eef5" />
+            <path d="M884 550 Q932 535 980 550" stroke="#fff1c8" stroke-width="5" opacity=".65" />
+          </g>
+
+          <!-- puerta central -->
+          <rect x="752" y="568" width="96" height="179" fill="#2b1b16" />
+          <rect x="760" y="576" width="80" height="171" fill="#ffe7b3" class="door-light" />
+          <g id="door" class="door">
+            <rect x="760" y="576" width="80" height="171" fill="#70452e" />
+            <path d="M770 590 H830 V650 H770Z M770 664 H830 V733 H770Z"
+                  fill="none" stroke="#4e2e20" stroke-width="4" />
+            <circle cx="826" cy="661" r="4" fill="#e8b65a" />
+            <circle cx="800" cy="620" r="17" fill="none" stroke="#2f5a46" stroke-width="7" />
+            <path d="M792 603 l8 6 8-6 -2 9 -6-2 -6 2Z" fill="#b8453d" />
+          </g>
+
+          <!-- porche de madera -->
+          <path d="M675 742 H925 L950 766 H650Z" fill="#65432f" />
+          <path d="M650 766 H950" stroke="#3e2b22" stroke-width="9" />
+          <path d="M680 745 V790 M920 745 V790" stroke="#493125" stroke-width="12" />
+          <path d="M668 750 H932" stroke="#dce6ef" stroke-width="7" />
+
+          <!-- escalones de entrada -->
+          <path d="M735 765 H865 L852 785 H748Z" fill="#8c9aaa" />
+          <path d="M748 785 H852 L840 805 H760Z" fill="#aab8c7" />
+          <path d="M760 805 H840 L830 824 H770Z" fill="#c6d1dd" />
+          <path d="M735 765 H865" stroke="#edf3f8" stroke-width="5" />
+          <path d="M748 785 H852" stroke="#edf3f8" stroke-width="4" />
+
+          <!-- nieve acumulada en el porche -->
+          <path d="M648 758 Q700 746 752 758 Q800 748 850 758 Q900 746 952 758"
+                fill="none" stroke="#f3f7fb" stroke-width="10" stroke-linecap="round" />
+        </g>
+
+        <!-- PINOS DEL PRIMER PLANO -->
+        <g id="foreground-forest">
+          <use href="#pineSnow" x="210" y="600" width="145" height="232" />
+          <use href="#pineSnow" x="325" y="640" width="100" height="160" />
+          <use href="#pineSnow" x="1080" y="590" width="145" height="232" />
+          <use href="#pineSnow" x="1210" y="645" width="105" height="168" />
+          <use href="#pineSnow" x="1430" y="600" width="130" height="208" />
+        </g>
+
+        <!-- nieve suave del borde delantero -->
+        <path d="M0 820 Q260 775 520 812 Q700 840 900 812 Q1190 770 1600 815 V900 H0Z"
+              fill="#f0f4f9" />
+        <path d="M800 824 Q780 855 760 900 H850 Q820 860 800 824Z"
+              fill="#d6e0ec" opacity=".8" />
+      </svg>
+    </div>
+  </main>
+
+  <!-- ============ ADENTRO ============ -->
+  <div id="inside" class="inside" hidden>
+    <section class="dedication" aria-labelledby="dedTitle">
+      <div class="sunflower-wrap">
+        <svg class="sunflower" viewBox="-100 -100 200 200" aria-hidden="true">
+          <g class="petals"></g>
+          <circle r="34" fill="#5a3418" />
+          <circle r="28" fill="#6e4220" />
+          <g class="seeds"></g>
+        </svg>
+      </div>
+      <div class="ded-text">
+        <p class="eyebrow">Esto es </p>
+        <h2 id="dedTitle">Para ti <em>Nico</em>,</h2>
+        <p>que, incluso a la distancia, haces que mis días comunes se sientan mucho más cálidos.</p>
+        <p>Por eso hice este rinconcito pensando en ti: un lugar donde el tiempo pudiera detenerse un ratito y donde siempre hubiera algo bonito para ti. No es mucho, pero está hecho con cariño.</p>
+        <p>Ojalá que, por un instante, este pequeño lugar te haga sentir lo especial que eres para mí y cuánto me alegra haberte conocido.
+        <p class="ded-sign">Pasa, ponte cómoda y disfruta de este refugio</p>
+        <a href="#treeSection" class="scroll-hint">
+          <span>Baja hacia el árbol</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="tree-section" id="treeSection" aria-labelledby="treeTitle">
+      <div class="tree-copy">
+        <p class="eyebrow">Antes de los regalos</p>
+        <h2 id="treeTitle">Enciende el arbol<br /><em> esfera por esfera.</em></h2>
+        <p class="tree-hint" id="treeHint">Toca cada esfera para que brille. Cada una suena distinta.</p>
+        <div class="counter" aria-live="polite"><span id="litCount">0</span><span class="of">/ 9 luces</span></div>
+        <button type="button" class="btn-ghost" id="resetTree">Apagar el árbol</button>
+      </div>
+
+      <div class="tree-stage">
+        <svg class="tree" id="tree" viewBox="0 0 400 520" role="group" aria-label="Árbol de Navidad interactivo">
+          <defs>
+            <linearGradient id="treeG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3a6b52" />
+              <stop offset="1" stop-color="#1f3d30" />
+            </linearGradient>
+          </defs>
+          <rect x="186" y="440" width="28" height="52" rx="3" fill="#5a3826" />
+          <path d="M200 270 L375 450 Q290 470 200 456 Q110 470 25 450 Z" fill="url(#treeG)" />
+          <path d="M200 150 L330 320 Q265 336 200 326 Q135 336 70 320 Z" fill="url(#treeG)" />
+          <path d="M200 58 L282 196 Q240 208 200 200 Q160 208 118 196 Z" fill="url(#treeG)" />
+          <path class="garland" d="M140 186 Q205 214 262 178 M100 304 Q200 350 300 296 M60 432 Q200 480 340 424" />
+          <g class="bulbs"></g>
+          <g class="ornaments"></g>
+          <g class="star" id="star" tabindex="0" role="button" aria-label="Estrella: encender todo el árbol">
+            <circle cx="200" cy="44" r="38" class="star-halo" />
+            <path d="M200 14 L209 36 L233 38 L215 53 L221 76 L200 63 L179 76 L185 53 L167 38 L191 36 Z" class="star-shape" />
+          </g>
+        </svg>
+
+        <div class="gifts" aria-label="Dos regalos">
+          <button class="gift gift-letter" type="button" data-gift="letter" aria-label="Abrir regalo: una carta">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <g class="lid"><rect x="8" y="34" width="104" height="22" rx="3" fill="#b8453d" /><rect x="52" y="34" width="16" height="22" fill="#f2d48a" /><path d="M60 34 C40 6 22 20 40 32 Z M60 34 C80 6 98 20 80 32 Z" fill="#f2d48a" /></g>
+              <rect x="16" y="56" width="88" height="58" rx="3" fill="#9c3a33" />
+              <rect x="52" y="56" width="16" height="58" fill="#e9c574" />
+            </svg>
+            <span class="tag">Una carta</span>
+          </button>
+
+          <button class="gift gift-song" type="button" data-gift="song" aria-label="Abrir regalo: una canción">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <g class="lid"><rect x="14" y="40" width="92" height="20" rx="3" fill="#e2ad46" /><rect x="54" y="40" width="12" height="20" fill="#7d2f2a" /><path d="M60 40 C46 16 30 26 46 38 Z M60 40 C74 16 90 26 74 38 Z" fill="#7d2f2a" /></g>
+              <rect x="22" y="60" width="76" height="54" rx="3" fill="#c99234" />
+              <rect x="54" y="60" width="12" height="54" fill="#6b2824" />
+            </svg>
+            <span class="tag">Una canción</span>
+          </button>
+        </div>
+                <div class="tree-quote" id="treeQuote" >
+          <p>Tú eres la <span>estrella</span></p>
+          <p>que ilumina mi camino a Belén.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale" id="finale" aria-live="polite">
+      <div class="finale-locked" id="finaleLocked">
+        <p>Abre los dos regalos para leer el último mensaje.</p>
+        <div class="dots"><i data-dot="letter"></i><i data-dot="song"></i></div>
+      </div>
+      <div class="finale-msg" id="finaleMsg" hidden>
+        <svg class="hug" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 C30 10 50 10 60 30 C70 10 90 10 110 40" /><circle cx="38" cy="18" r="8" /><circle cx="82" cy="18" r="8" /></svg>
+        <h2>Feliz Navidad, <em>Nico.</em></h2>
+        <p>El mejor regalo fue haberte conocido.</p>
+        <button type="button" class="btn-ghost" id="replay">Volver a ver la nieve</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ REGALOS ============ -->
+  <dialog id="dlg-letter" class="dlg dlg-letter" aria-labelledby="letterTitle">
+    <button class="dlg-close" type="button" aria-label="Cerrar">&times;</button>
+    <article class="paper">
+      <h3 id="letterTitle">Querida Nico:</h3>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="letter-sign" id="letterSign"></p>
+    </article>
+  </dialog>
+
+  <dialog id="dlg-song" class="dlg dlg-song" aria-labelledby="songTitle">
+    <button class="dlg-close" type="button" aria-label="Cerrar">&times;</button>
+    <div class="musicbox">
+      <div class="disc" id="disc" aria-hidden="true"><span></span></div>
+      <div class="song-info">
+        <p class="eyebrow">Una canción</p>
+        <h3 id="songTitle"></h3>
+        <p class="song-note" id="songNote"></p>
+        <div class="player">
+          <button type="button" class="btn-play" id="playBtn" aria-label="Reproducir">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" /><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+          </button>
+          <div class="bar"><i id="barFill"></i></div>
+          <span class="time" id="songTime">0:00</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
